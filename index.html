@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WASM Web Calculator</title>
+    <!-- Assuming your CSS file from source 3 is named style.css -->
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <main class="calculator">
+        
+        <!-- Fixed: The display class now matches the JS perfectly -->
+        <div class="display">0</div>
+
+        <!-- Fixed: Updated classes to match your awesome pentagon CSS design -->
+        <div class="close-btn" id="btn-backspace">
+            <div class="pentagon">
+                <span class="x-mark">x</span>
+            </div>
+        </div>
+
+        <!-- Fixed: Changed from "keypad" to "buttons" to match your CSS -->
+        <div class="buttons">
+            <button>AC</button>
+            <button>(</button> 
+            <button>)</button>
+            <button>/</button>
+
+            <button>7</button>
+            <button>8</button>
+            <button>9</button>
+            <button>*</button>
+
+            <button>4</button>
+            <button>5</button>
+            <button>6</button>
+            <button>-</button>
+
+            <button>1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>+</button>
+
+            <button>0</button>
+            <button>.</button>
+            <!-- I added a blank button here just to keep your 4-column CSS grid perfectly square -->
+            <button></button> 
+            <button>=</button>
+        </div>
+
+    </main>
+
+<!-- 1. Load your WebAssembly file -->
+<script src="calculator.js"></script>
+
+<script>
+    // 2. Setup the WebAssembly Module globally
+    let myWasmModule = null;
+    CalculatorModule().then(Module => {
+        myWasmModule = Module;
+        console.log("✅ WebAssembly Successfully Loaded!");
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+        // Only target the main calculator buttons, skip the backspace for now
+        const buttons = document.querySelectorAll(".buttons button");
+        const display = document.querySelector(".display");
+        const backspaceBtn = document.getElementById("btn-backspace");
+
+        let expression = "";
+
+        // Custom logic for your cool pentagon backspace button
+        backspaceBtn.addEventListener("click", () => {
+            expression = expression.slice(0, -1);
+            display.textContent = expression || "0";
+        });
+
+        buttons.forEach(button => {
+            button.addEventListener("click", () => {
+                const value = button.textContent;
+
+                // Ignore the blank placeholder button
+                if (value === "") return; 
+
+                if (value === "AC") {
+                    expression = "";
+                    display.textContent = "0";
+                }
+                else if (value === "=") {
+                    // Check if WASM is loaded before calculating
+                    if (!myWasmModule) {
+                        display.textContent = "Loading WASM...";
+                        return;
+                    }
+
+                    try {
+                        // The WASM Bridge: Replacing the fetch() call with ccall
+                        const result = myWasmModule.ccall(
+                            'evaluate',     // Name of your C++ function
+                            'number',       // Expected return type
+                            ['string'],     // Argument type
+                            [expression]    // The actual equation string
+                        );
+
+                        display.textContent = result;
+                        expression = result.toString(); // Save result for next calculation
+
+                    } catch (error) {
+                        console.error(error);
+                        display.textContent = "Error";
+                    }
+                }
+                else {
+                    expression += value;
+                    display.textContent = expression;
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>

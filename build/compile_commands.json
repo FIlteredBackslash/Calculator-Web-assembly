@@ -1,0 +1,26 @@
+[
+{
+  "directory": "/home/laboratory/Main/Cpp_files/Calculator_Backend/build",
+  "command": "/usr/bin/g++  -I/home/laboratory/Main/Cpp_files/Calculator_Backend/include -g -std=c++17 -o CMakeFiles/calculator.dir/src/main.cpp.o -c /home/laboratory/Main/Cpp_files/Calculator_Backend/src/main.cpp",
+  "file": "/home/laboratory/Main/Cpp_files/Calculator_Backend/src/main.cpp",
+  "output": "CMakeFiles/calculator.dir/src/main.cpp.o"
+},
+{
+  "directory": "/home/laboratory/Main/Cpp_files/Calculator_Backend/build",
+  "command": "/usr/bin/g++  -I/home/laboratory/Main/Cpp_files/Calculator_Backend/include -g -std=c++17 -o CMakeFiles/calculator.dir/src/token.cpp.o -c /home/laboratory/Main/Cpp_files/Calculator_Backend/src/token.cpp",
+  "file": "/home/laboratory/Main/Cpp_files/Calculator_Backend/src/token.cpp",
+  "output": "CMakeFiles/calculator.dir/src/token.cpp.o"
+},
+{
+  "directory": "/home/laboratory/Main/Cpp_files/Calculator_Backend/build",
+  "command": "/usr/bin/g++  -I/home/laboratory/Main/Cpp_files/Calculator_Backend/include -g -std=c++17 -o CMakeFiles/calculator.dir/src/parser.cpp.o -c /home/laboratory/Main/Cpp_files/Calculator_Backend/src/parser.cpp",
+  "file": "/home/laboratory/Main/Cpp_files/Calculator_Backend/src/parser.cpp",
+  "output": "CMakeFiles/calculator.dir/src/parser.cpp.o"
+},
+{
+  "directory": "/home/laboratory/Main/Cpp_files/Calculator_Backend/build",
+  "command": "/usr/bin/g++  -I/home/laboratory/Main/Cpp_files/Calculator_Backend/include -g -std=c++17 -o CMakeFiles/calculator.dir/src/error.cpp.o -c /home/laboratory/Main/Cpp_files/Calculator_Backend/src/error.cpp",
+  "file": "/home/laboratory/Main/Cpp_files/Calculator_Backend/src/error.cpp",
+  "output": "CMakeFiles/calculator.dir/src/error.cpp.o"
+}
+]

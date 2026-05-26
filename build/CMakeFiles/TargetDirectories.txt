@@ -1,0 +1,3 @@
+/home/laboratory/Main/Cpp_files/Calculator_Backend/build/CMakeFiles/calculator.dir
+/home/laboratory/Main/Cpp_files/Calculator_Backend/build/CMakeFiles/edit_cache.dir
+/home/laboratory/Main/Cpp_files/Calculator_Backend/build/CMakeFiles/rebuild_cache.dir

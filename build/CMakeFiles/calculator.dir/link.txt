@@ -1,0 +1,1 @@
+/usr/bin/g++ -g CMakeFiles/calculator.dir/src/main.cpp.o CMakeFiles/calculator.dir/src/token.cpp.o CMakeFiles/calculator.dir/src/parser.cpp.o CMakeFiles/calculator.dir/src/error.cpp.o -o calculator 
